@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/skill-system-report/profile.schema.json",
+  "title": "Skill System Report Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "uid",
+    "app_name",
+    "portfolio_name",
+    "description",
+    "repo_url",
+    "owners",
+    "status",
+    "tags",
+    "created_at",
+    "updated_at",
+    "latest_report_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "uid": {
+      "type": "string",
+      "pattern": "^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$"
+    },
+    "app_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "portfolio_name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "repo_url": {
+      "type": ["string", "null"]
+    },
+    "owners": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/owner"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "trial", "archived"]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "latest_report_id": {
+      "type": ["string", "null"]
+    }
+  },
+  "$defs": {
+    "owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "email", "role"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["system_owner", "engineering_owner", "product_owner", "portfolio_owner"]
+        }
+      }
+    }
+  }
+}
+

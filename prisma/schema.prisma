@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id             Int      @id @default(autoincrement())
+  uid            String   @unique
+  appName        String
+  portfolioName  String
+  description    String
+  repoUrl        String?
+  ownersJson     String
+  status         String
+  tagsJson       String
+  latestReportId String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  reports        Report[]
+}
+
+model Report {
+  id           Int      @id @default(autoincrement())
+  profileId    Int
+  submissionId String   @unique
+  reportId     String
+  generatedAt  DateTime
+  submittedAt  DateTime @default(now())
+  overallScore Int
+  overallTrend String
+  summary      String
+  reportJson   String
+  profile      Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId, generatedAt])
+  @@index([reportId])
+}

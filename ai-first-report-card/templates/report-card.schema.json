@@ -1,0 +1,673 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/ai-first-report-card/report-card.schema.json",
+  "title": "AI-First Report Card",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_id",
+    "generated_at",
+    "generated_by",
+    "repository",
+    "review_period",
+    "calculation",
+    "overall_score",
+    "overall_confidence",
+    "overall_trend",
+    "executive_summary",
+    "top_strengths",
+    "top_risks",
+    "management_priorities",
+    "comparison",
+    "dimensions"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generated_by": {
+      "$ref": "#/$defs/generatedBy"
+    },
+    "repository": {
+      "$ref": "#/$defs/repository"
+    },
+    "review_period": {
+      "$ref": "#/$defs/reviewPeriod"
+    },
+    "calculation": {
+      "$ref": "#/$defs/calculation"
+    },
+    "overall_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "overall_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "overall_trend": {
+      "$ref": "#/$defs/trend"
+    },
+    "executive_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline",
+        "summary"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "top_strengths": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/strength"
+      }
+    },
+    "top_risks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/topRisk"
+      }
+    },
+    "management_priorities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/priority"
+      }
+    },
+    "comparison": {
+      "$ref": "#/$defs/comparison"
+    },
+    "dimensions": {
+      "$ref": "#/$defs/dimensions"
+    }
+  },
+  "$defs": {
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trend": {
+      "type": "string",
+      "enum": [
+        "improving",
+        "stable",
+        "declining",
+        "unknown",
+        "new"
+      ]
+    },
+    "weight": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "riskSeverity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "actionHorizon": {
+      "type": "string",
+      "enum": [
+        "now",
+        "this_iteration",
+        "this_month",
+        "later"
+      ]
+    },
+    "generatedBy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool_name",
+        "tool_version",
+        "mode",
+        "reporter"
+      ],
+      "properties": {
+        "tool_name": {
+          "type": "string",
+          "const": "ai-first-report-card"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "assisted",
+            "scripted"
+          ]
+        },
+        "reporter": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "agentsMemoryFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "present",
+        "last_modified",
+        "notes"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "present": {
+          "type": "boolean"
+        },
+        "last_modified": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "root_path",
+        "branch",
+        "commit",
+        "primary_language",
+        "detected_stack",
+        "agents_memory_files"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "commit": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "primary_language": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "detected_stack": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "agents_memory_files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/agentsMemoryFile"
+          }
+        }
+      }
+    },
+    "reviewPeriod": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_date",
+        "previous_report_path",
+        "previous_report_id",
+        "comparison_basis"
+      ],
+      "properties": {
+        "review_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "previous_report_path": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "previous_report_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "comparison_basis": {
+          "type": "string",
+          "enum": [
+            "latest_prior_report",
+            "none"
+          ]
+        }
+      }
+    },
+    "weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "codebase_health",
+        "ai_first_readiness",
+        "structural_optimization",
+        "maintainability",
+        "context_quality",
+        "verification_confidence",
+        "architecture_clarity",
+        "operational_risk",
+        "improvement_since_last_review",
+        "maintenance_momentum"
+      ],
+      "properties": {
+        "codebase_health": { "type": "number" },
+        "ai_first_readiness": { "type": "number" },
+        "structural_optimization": { "type": "number" },
+        "maintainability": { "type": "number" },
+        "context_quality": { "type": "number" },
+        "verification_confidence": { "type": "number" },
+        "architecture_clarity": { "type": "number" },
+        "operational_risk": { "type": "number" },
+        "improvement_since_last_review": { "type": "number" },
+        "maintenance_momentum": { "type": "number" }
+      }
+    },
+    "calculation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score_scale",
+        "overall_method",
+        "included_dimensions",
+        "excluded_dimensions",
+        "weights"
+      ],
+      "properties": {
+        "score_scale": {
+          "type": "string",
+          "const": "0-100"
+        },
+        "overall_method": {
+          "type": "string",
+          "const": "weighted_average"
+        },
+        "included_dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded_dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weights": {
+          "$ref": "#/$defs/weights"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_type",
+        "source_path",
+        "finding",
+        "impact",
+        "weight"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "maintenance_log",
+            "session_memory",
+            "decision_log",
+            "navigation",
+            "ambiguity_log",
+            "repo_scan",
+            "verification",
+            "prior_report",
+            "manual_note"
+          ]
+        },
+        "source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finding": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "weight": {
+          "$ref": "#/$defs/weight"
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "severity",
+        "statement",
+        "business_impact"
+      ],
+      "properties": {
+        "severity": {
+          "$ref": "#/$defs/riskSeverity"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "business_impact": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "recommendedAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "owner_suggestion",
+        "target_horizon",
+        "expected_effect"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_suggestion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_horizon": {
+          "$ref": "#/$defs/actionHorizon"
+        },
+        "expected_effect": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "score",
+        "confidence",
+        "trend",
+        "evidence",
+        "risks",
+        "recommended_next_action"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "trend": {
+          "$ref": "#/$defs/trend"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/risk"
+          }
+        },
+        "recommended_next_action": {
+          "$ref": "#/$defs/recommendedAction"
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "codebase_health",
+        "ai_first_readiness",
+        "structural_optimization",
+        "maintainability",
+        "context_quality",
+        "verification_confidence",
+        "architecture_clarity",
+        "operational_risk",
+        "improvement_since_last_review",
+        "maintenance_momentum"
+      ],
+      "properties": {
+        "codebase_health": { "$ref": "#/$defs/dimension" },
+        "ai_first_readiness": { "$ref": "#/$defs/dimension" },
+        "structural_optimization": { "$ref": "#/$defs/dimension" },
+        "maintainability": { "$ref": "#/$defs/dimension" },
+        "context_quality": { "$ref": "#/$defs/dimension" },
+        "verification_confidence": { "$ref": "#/$defs/dimension" },
+        "architecture_clarity": { "$ref": "#/$defs/dimension" },
+        "operational_risk": { "$ref": "#/$defs/dimension" },
+        "improvement_since_last_review": { "$ref": "#/$defs/dimension" },
+        "maintenance_momentum": { "$ref": "#/$defs/dimension" }
+      }
+    },
+    "strength": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "statement",
+        "evidence_summary"
+      ],
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "topRisk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "severity",
+        "statement",
+        "business_impact",
+        "recommended_response"
+      ],
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "$ref": "#/$defs/riskSeverity"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "business_impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recommended_response": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "priority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank",
+        "title",
+        "why_now",
+        "recommended_owner",
+        "target_horizon",
+        "expected_score_lift"
+      ],
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_now": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recommended_owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_horizon": {
+          "$ref": "#/$defs/actionHorizon"
+        },
+        "expected_score_lift": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "scoreDeltas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "codebase_health",
+        "ai_first_readiness",
+        "structural_optimization",
+        "maintainability",
+        "context_quality",
+        "verification_confidence",
+        "architecture_clarity",
+        "operational_risk",
+        "improvement_since_last_review",
+        "maintenance_momentum"
+      ],
+      "properties": {
+        "codebase_health": { "type": ["number", "null"] },
+        "ai_first_readiness": { "type": ["number", "null"] },
+        "structural_optimization": { "type": ["number", "null"] },
+        "maintainability": { "type": ["number", "null"] },
+        "context_quality": { "type": ["number", "null"] },
+        "verification_confidence": { "type": ["number", "null"] },
+        "architecture_clarity": { "type": ["number", "null"] },
+        "operational_risk": { "type": ["number", "null"] },
+        "improvement_since_last_review": { "type": ["number", "null"] },
+        "maintenance_momentum": { "type": ["number", "null"] }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "previous_report_found",
+        "previous_report_id",
+        "overall_score_delta",
+        "dimension_score_deltas",
+        "summary"
+      ],
+      "properties": {
+        "previous_report_found": {
+          "type": "boolean"
+        },
+        "previous_report_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "overall_score_delta": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dimension_score_deltas": {
+          "$ref": "#/$defs/scoreDeltas"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,553 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "acme-billing-service-20260421t093000z",
+  "generated_at": "2026-04-21T09:30:00Z",
+  "generated_by": {
+    "tool_name": "ai-first-report-card",
+    "tool_version": "1.0.0",
+    "mode": "assisted",
+    "reporter": "Codex"
+  },
+  "repository": {
+    "name": "acme-billing-service",
+    "root_path": "/repos/acme-billing-service",
+    "branch": "main",
+    "commit": "9c1ab32",
+    "primary_language": "TypeScript",
+    "detected_stack": [
+      "Node.js",
+      "TypeScript",
+      "PostgreSQL"
+    ],
+    "agents_memory_files": [
+      {
+        "path": ".agents/ai-first-maintenance-log.md",
+        "present": true,
+        "last_modified": "2026-04-20T15:10:00Z",
+        "notes": "Recent entries show digestion and cleanup activity with named next steps."
+      },
+      {
+        "path": ".agents/last-session.md",
+        "present": true,
+        "last_modified": "2026-04-20T15:18:00Z",
+        "notes": "Last session captures the current billing and reconciliation focus."
+      },
+      {
+        "path": ".agents/decisions.md",
+        "present": true,
+        "last_modified": "2026-04-18T11:40:00Z",
+        "notes": "Architecture decisions document the pricing adapter and ledger boundary choices."
+      },
+      {
+        "path": ".agents/nav.md",
+        "present": true,
+        "last_modified": "2026-04-19T08:12:00Z",
+        "notes": "Navigation file maps core ingress and service boundaries."
+      },
+      {
+        "path": ".agents/ambiguities.md",
+        "present": true,
+        "last_modified": "2026-04-20T09:05:00Z",
+        "notes": "Open ambiguities remain around reconciliation fallback ownership."
+      }
+    ]
+  },
+  "review_period": {
+    "review_date": "2026-04-21",
+    "previous_report_path": ".agents/report-cards/history/report-card-20260320T090000Z.json",
+    "previous_report_id": "acme-billing-service-20260320t090000z",
+    "comparison_basis": "latest_prior_report"
+  },
+  "calculation": {
+    "score_scale": "0-100",
+    "overall_method": "weighted_average",
+    "included_dimensions": [
+      "codebase_health",
+      "ai_first_readiness",
+      "structural_optimization",
+      "maintainability",
+      "context_quality",
+      "verification_confidence",
+      "architecture_clarity",
+      "operational_risk",
+      "improvement_since_last_review",
+      "maintenance_momentum"
+    ],
+    "excluded_dimensions": [],
+    "weights": {
+      "codebase_health": 0.14,
+      "ai_first_readiness": 0.14,
+      "structural_optimization": 0.12,
+      "maintainability": 0.1,
+      "context_quality": 0.1,
+      "verification_confidence": 0.1,
+      "architecture_clarity": 0.1,
+      "operational_risk": 0.08,
+      "improvement_since_last_review": 0.06,
+      "maintenance_momentum": 0.06
+    }
+  },
+  "overall_score": 65,
+  "overall_confidence": 0.76,
+  "overall_trend": "improving",
+  "executive_summary": {
+    "headline": "The repository is moving in the right direction, but core billing orchestration and verification remain material management risks.",
+    "summary": "The codebase is no longer in obvious structural decline: repo navigation improved, maintenance cadence is real, and several extracted helpers reduced the largest hotspot. The repository is still held back by a dominant orchestration file, duplicated coordination logic, and missing smoke-check coverage for critical billing flows. Management should treat this repo as workable but not yet low-risk for rapid AI-assisted change."
+  },
+  "top_strengths": [
+    {
+      "dimension": "Maintenance Momentum",
+      "statement": "Maintenance activity is recent, sequenced, and tied to visible repo changes instead of log-only status updates.",
+      "evidence_summary": "The maintenance log includes four dated entries over five weeks and the last-session note matches the current billing target."
+    },
+    {
+      "dimension": "AI-First Readiness",
+      "statement": "Repo navigation context is good enough that a fresh agent can find the main service layers without rediscovering them from scratch.",
+      "evidence_summary": "The navigation note maps ingress, billing core, ledger, and webhook paths, and the decisions log explains the pricing adapter boundary."
+    },
+    {
+      "dimension": "Improvement Since Last Review",
+      "statement": "The repo converted prior structural work into measurable improvement rather than more maintenance narration.",
+      "evidence_summary": "The main orchestration hotspot dropped from 1034 lines to 842 and new lint and typecheck coverage was added to CI."
+    }
+  ],
+  "top_risks": [
+    {
+      "dimension": "Verification Confidence",
+      "severity": "high",
+      "statement": "Critical billing flows still lack a dedicated smoke check that exercises invoice issuance and refund replay together.",
+      "business_impact": "A routine refactor can pass unit checks but still break cash-impacting flows before release is noticed.",
+      "recommended_response": "Fund one end-to-end billing smoke path and require it in CI for billing-touching changes."
+    },
+    {
+      "dimension": "Structural Optimization",
+      "severity": "high",
+      "statement": "Retry, idempotency, and coordination logic remain duplicated across billing and refund orchestration modules.",
+      "business_impact": "The same structural weakness keeps reappearing in new features, increasing future maintenance cost and inconsistency risk.",
+      "recommended_response": "Consolidate coordination concerns behind one explicit workflow boundary instead of patching two orchestration hubs."
+    },
+    {
+      "dimension": "Operational Risk",
+      "severity": "high",
+      "statement": "The main billing orchestrator still acts as a single failure domain for pricing, retry handling, ledger writes, and webhook sequencing.",
+      "business_impact": "A defect in one file can disrupt multiple revenue-critical flows and recovery will be slower than it should be.",
+      "recommended_response": "Reduce the orchestrator blast radius before the next high-volume billing cycle."
+    }
+  ],
+  "management_priorities": [
+    {
+      "rank": 1,
+      "title": "Add a billing smoke path",
+      "why_now": "Verification confidence is the most exposed business control gap and the fastest way to reduce release risk.",
+      "recommended_owner": "Platform engineering",
+      "target_horizon": "this_iteration",
+      "expected_score_lift": 9
+    },
+    {
+      "rank": 2,
+      "title": "Digest the billing orchestrator boundary",
+      "why_now": "One oversized orchestration file still controls too much business behavior and keeps structural scores capped.",
+      "recommended_owner": "Application engineering",
+      "target_horizon": "this_month",
+      "expected_score_lift": 11
+    },
+    {
+      "rank": 3,
+      "title": "Close or refresh stale ambiguity notes",
+      "why_now": "Context drift is starting to reintroduce uncertainty around fallback ownership and operational handling.",
+      "recommended_owner": "AI maintenance owner",
+      "target_horizon": "this_iteration",
+      "expected_score_lift": 4
+    }
+  ],
+  "comparison": {
+    "previous_report_found": true,
+    "previous_report_id": "acme-billing-service-20260320t090000z",
+    "overall_score_delta": 7,
+    "dimension_score_deltas": {
+      "codebase_health": 6,
+      "ai_first_readiness": 9,
+      "structural_optimization": 4,
+      "maintainability": 5,
+      "context_quality": 3,
+      "verification_confidence": 8,
+      "architecture_clarity": 4,
+      "operational_risk": 5,
+      "improvement_since_last_review": 11,
+      "maintenance_momentum": 10
+    },
+    "summary": "Overall score improved by seven points since the March review, mostly because repo navigation improved, helper extraction reduced the main hotspot, and basic verification coverage expanded. Structural optimization and operational risk improved more slowly than the other dimensions."
+  },
+  "dimensions": {
+    "codebase_health": {
+      "label": "Codebase Health",
+      "score": 64,
+      "confidence": 0.83,
+      "trend": "improving",
+      "evidence": [
+        {
+          "id": "ch-1",
+          "source_type": "repo_scan",
+          "source_path": "src/services/BillingOrchestrator.ts",
+          "finding": "The billing orchestrator is still 842 lines and mixes pricing, retry, ledger, and webhook coordination in one file.",
+          "impact": "Routine edits continue to cross too many responsibilities in a single hotspot.",
+          "weight": "high"
+        },
+        {
+          "id": "ch-2",
+          "source_type": "verification",
+          "source_path": "package.json:test",
+          "finding": "Unit tests are wired into the repo, but there is still no smoke check for the full invoice issuance path.",
+          "impact": "The baseline is partially protected but not yet at operational confidence.",
+          "weight": "medium"
+        }
+      ],
+      "risks": [
+        {
+          "severity": "high",
+          "statement": "A single billing file still concentrates too much failure potential.",
+          "business_impact": "Routine changes can create regressions across revenue, ledger, and webhook behavior at once."
+        }
+      ],
+      "recommended_next_action": {
+        "summary": "Split billing orchestration into explicit workflow, ledger, and webhook coordination layers.",
+        "owner_suggestion": "Application engineering",
+        "target_horizon": "this_month",
+        "expected_effect": "Lower change blast radius and improve baseline safety for future edits."
+      }
+    },
+    "ai_first_readiness": {
+      "label": "AI-First Readiness",
+      "score": 72,
+      "confidence": 0.8,
+      "trend": "improving",
+      "evidence": [
+        {
+          "id": "air-1",
+          "source_type": "navigation",
+          "source_path": ".agents/nav.md",
+          "finding": "The nav file maps API ingress, billing core, ledger writes, and webhook handling with current folder references.",
+          "impact": "A fresh AI agent can orient quickly around the main business flow.",
+          "weight": "high"
+        },
+        {
+          "id": "air-2",
+          "source_type": "repo_scan",
+          "source_path": "src/jobs/ReconcileInvoices.ts",
+          "finding": "A 611-line reconciliation job still imports across billing, ledger, and retry helpers with little local explanation.",
+          "impact": "AI onboarding slows down once work moves outside the main happy-path folders.",
+          "weight": "medium"
+        }
+      ],
+      "risks": [
+        {
+          "severity": "medium",
+          "statement": "Secondary workflows remain harder to navigate than the main billing path.",
+          "business_impact": "AI edits outside the documented core can become slower and less reliable."
+        }
+      ],
+      "recommended_next_action": {
+        "summary": "Refresh repo navigation around reconciliation and other non-core workflows.",
+        "owner_suggestion": "AI maintenance owner",
+        "target_horizon": "this_iteration",
+        "expected_effect": "Increase safe edit velocity for less-traveled subsystems."
+      }
+    },
+    "structural_optimization": {
+      "label": "Structural Optimization",
+      "score": 58,
+      "confidence": 0.74,
+      "trend": "stable",
+      "evidence": [
+        {
+          "id": "so-1",
+          "source_type": "repo_scan",
+          "source_path": "src/services/BillingOrchestrator.ts and src/services/RefundCoordinator.ts",
+          "finding": "Retry, idempotency, and coordination steps appear in two orchestration modules with similar sequencing logic.",
+          "impact": "The current structure still pays for the same coordination decisions in multiple places.",
+          "weight": "high"
+        },
+        {
+          "id": "so-2",
+          "source_type": "decision_log",
+          "source_path": ".agents/decisions.md",
+          "finding": "The pricing adapter migration left temporary coordination layers in place after the original migration window.",
+          "impact": "Old transition seams are now part of the permanent structure.",
+          "weight": "medium"
+        }
+      ],
+      "risks": [
+        {
+          "severity": "high",
+          "statement": "The same orchestration complexity is being preserved rather than consolidated.",
+          "business_impact": "Future product changes will continue to increase complexity faster than they increase capability."
+        }
+      ],
+      "recommended_next_action": {
+        "summary": "Design one explicit coordination boundary for retry and idempotency behavior across billing and refunds.",
+        "owner_suggestion": "Architecture owner",
+        "target_horizon": "this_month",
+        "expected_effect": "Improve structural reuse and reduce patch-layering across revenue workflows."
+      }
+    },
+    "maintainability": {
+      "label": "Maintainability",
+      "score": 66,
+      "confidence": 0.79,
+      "trend": "improving",
+      "evidence": [
+        {
+          "id": "m-1",
+          "source_type": "repo_scan",
+          "source_path": "src/modules/ledger/",
+          "finding": "Ledger write helpers are mostly focused files under 120 lines with names that match their responsibilities.",
+          "impact": "Parts of the repo now support local reasoning and smaller edits well.",
+          "weight": "medium"
+        },
+        {
+          "id": "m-2",
+          "source_type": "repo_scan",
+          "source_path": "src/services/BillingOrchestrator.ts",
+          "finding": "The orchestrator still forces maintainers to understand pricing, retry, ledger, and webhook behavior together.",
+          "impact": "Common changes remain more expensive than they should be.",
+          "weight": "high"
+        }
+      ],
+      "risks": [
+        {
+          "severity": "medium",
+          "statement": "Maintainability remains uneven across the repo.",
+          "business_impact": "Teams can move quickly in isolated helper modules but still slow down at the core orchestration seam."
+        }
+      ],
+      "recommended_next_action": {
+        "summary": "Apply the same focused-file pattern from ledger helpers to billing orchestration.",
+        "owner_suggestion": "Application engineering",
+        "target_horizon": "this_month",
+        "expected_effect": "Make frequent changes more local and easier to verify."
+      }
+    },
+    "context_quality": {
+      "label": "Context Quality",
+      "score": 61,
+      "confidence": 0.82,
+      "trend": "stable",
+      "evidence": [
+        {
+          "id": "cq-1",
+          "source_type": "maintenance_log",
+          "source_path": ".agents/ai-first-maintenance-log.md",
+          "finding": "Recent log entries name the chosen target, why it was selected, and what verification happened next.",
+          "impact": "The repo keeps useful short-form maintenance memory instead of only vague progress notes.",
+          "weight": "medium"
+        },
+        {
+          "id": "cq-2",
+          "source_type": "ambiguity_log",
+          "source_path": ".agents/ambiguities.md",
+          "finding": "Open notes still refer to an outdated webhook fallback question and an unresolved reconciliation owner.",
+          "impact": "Some context remains noisy and can mislead the next reviewer.",
+          "weight": "high"
+        }
+      ],
+      "risks": [
+        {
+          "severity": "medium",
+          "statement": "Old ambiguity notes are starting to compete with the newer navigation and decision files.",
+          "business_impact": "Management can overestimate clarity if unresolved context is allowed to drift."
+        }
+      ],
+      "recommended_next_action": {
+        "summary": "Resolve, archive, or refresh stale ambiguity entries that no longer match the current repo.",
+        "owner_suggestion": "AI maintenance owner",
+        "target_horizon": "this_iteration",
+        "expected_effect": "Raise trust in repo-facing memory and reduce context noise."
+      }
+    },
+    "verification_confidence": {
+      "label": "Verification Confidence",
+      "score": 54,
+      "confidence": 0.69,
+      "trend": "improving",
+      "evidence": [
+        {
+          "id": "vc-1",
+          "source_type": "verification",
+          "source_path": "package.json",
+          "finding": "The repo now exposes `test`, `lint`, and `typecheck` scripts and runs them in CI.",
+          "impact": "Basic mechanical regressions are easier to catch than they were in the prior review.",
+          "weight": "medium"
+        },
+        {
+          "id": "vc-2",
+          "source_type": "verification",
+          "source_path": ".github/workflows/ci.yml",
+          "finding": "No smoke check exercises invoice issuance followed by refund replay against the business-critical billing path.",
+          "impact": "The highest-value flow still relies on inference rather than direct verification.",
+          "weight": "high"
+        }
+      ],
+      "risks": [
+        {
+          "severity": "high",
+          "statement": "Critical billing flows remain under-verified.",
+          "business_impact": "A change can look safe in CI while still breaking revenue-impacting behavior in production."
+        }
+      ],
+      "recommended_next_action": {
+        "summary": "Add one smoke check that covers invoice creation, ledger write, and refund replay.",
+        "owner_suggestion": "Platform engineering",
+        "target_horizon": "this_iteration",
+        "expected_effect": "Increase release confidence for the repo's most important business path."
+      }
+    },
+    "architecture_clarity": {
+      "label": "Architecture Clarity",
+      "score": 68,
+      "confidence": 0.77,
+      "trend": "stable",
+      "evidence": [
+        {
+          "id": "ac-1",
+          "source_type": "navigation",
+          "source_path": ".agents/nav.md",
+          "finding": "The repo is explainable in four main layers: ingress, billing orchestration, ledger operations, and webhook delivery.",
+          "impact": "Leadership and maintainers can summarize the system at a useful subsystem level.",
+          "weight": "medium"
+        },
+        {
+          "id": "ac-2",
+          "source_type": "repo_scan",
+          "source_path": "src/api/billing/routes.ts",
+          "finding": "The billing route layer still performs direct ledger side effects in a few error paths instead of always delegating through services.",
+          "impact": "Architecture intent is clear overall but not consistently enforced.",
+          "weight": "high"
+        }
+      ],
+      "risks": [
+        {
+          "severity": "medium",
+          "statement": "Some edges bypass the intended service boundaries.",
+          "business_impact": "The system is easier to explain than before, but not yet easy to trust everywhere."
+        }
+      ],
+      "recommended_next_action": {
+        "summary": "Remove route-level ledger side effects and enforce one service boundary for billing side effects.",
+        "owner_suggestion": "Architecture owner",
+        "target_horizon": "this_month",
+        "expected_effect": "Tighten subsystem clarity and reduce accidental cross-layer behavior."
+      }
+    },
+    "operational_risk": {
+      "label": "Operational Risk",
+      "score": 57,
+      "confidence": 0.71,
+      "trend": "stable",
+      "evidence": [
+        {
+          "id": "or-1",
+          "source_type": "repo_scan",
+          "source_path": "src/services/BillingOrchestrator.ts",
+          "finding": "One file still controls the sequence for pricing decisions, retries, ledger writes, and webhook dispatch.",
+          "impact": "A defect in this area can affect multiple customer-visible and revenue-affecting flows together.",
+          "weight": "high"
+        },
+        {
+          "id": "or-2",
+          "source_type": "verification",
+          "source_path": ".github/workflows/ci.yml",
+          "finding": "The repo does not yet prove rollback-safe behavior with a smoke check around invoice and refund sequencing.",
+          "impact": "Failure detection and recovery remain weaker than management should want for a billing core.",
+          "weight": "high"
+        }
+      ],
+      "risks": [
+        {
+          "severity": "high",
+          "statement": "Billing remains a broad failure domain with limited direct operational guardrails.",
+          "business_impact": "Recovery from a faulty release would likely require manual diagnosis and slower rollback confidence."
+        }
+      ],
+      "recommended_next_action": {
+        "summary": "Reduce the billing orchestrator blast radius and pair the change with one critical-path smoke check.",
+        "owner_suggestion": "Platform and application engineering",
+        "target_horizon": "this_month",
+        "expected_effect": "Lower outage exposure and improve recovery confidence."
+      }
+    },
+    "improvement_since_last_review": {
+      "label": "Improvement Since Last Review",
+      "score": 73,
+      "confidence": 0.63,
+      "trend": "improving",
+      "evidence": [
+        {
+          "id": "islr-1",
+          "source_type": "prior_report",
+          "source_path": ".agents/report-cards/history/report-card-20260320T090000Z.json",
+          "finding": "The prior review recorded a 1034-line billing orchestrator as the dominant structural hotspot.",
+          "impact": "There is a clear baseline for measuring directional change.",
+          "weight": "medium"
+        },
+        {
+          "id": "islr-2",
+          "source_type": "maintenance_log",
+          "source_path": ".agents/ai-first-maintenance-log.md",
+          "finding": "Recent maintenance entries correspond to extracted billing helpers, refreshed nav notes, and expanded CI scripts now visible in the repo.",
+          "impact": "Maintenance effort translated into observable repo improvement rather than only narrative progress.",
+          "weight": "high"
+        }
+      ],
+      "risks": [
+        {
+          "severity": "medium",
+          "statement": "Improvement is real but not yet enough to change the repo's risk class.",
+          "business_impact": "Leadership should treat the trend as positive but incomplete, not as proof that the codebase is already structurally healthy."
+        }
+      ],
+      "recommended_next_action": {
+        "summary": "Choose one additional measurable hotspot reduction and make it visible in the next report card.",
+        "owner_suggestion": "AI maintenance owner",
+        "target_horizon": "this_iteration",
+        "expected_effect": "Keep the improvement trend evidence-based and durable."
+      }
+    },
+    "maintenance_momentum": {
+      "label": "Maintenance Momentum",
+      "score": 78,
+      "confidence": 0.87,
+      "trend": "improving",
+      "evidence": [
+        {
+          "id": "mm-1",
+          "source_type": "maintenance_log",
+          "source_path": ".agents/ai-first-maintenance-log.md",
+          "finding": "The log contains four dated entries over five weeks with explicit next stages and verification notes.",
+          "impact": "The repo is receiving regular, structured AI-first upkeep rather than occasional cleanup bursts.",
+          "weight": "high"
+        },
+        {
+          "id": "mm-2",
+          "source_type": "session_memory",
+          "source_path": ".agents/last-session.md",
+          "finding": "The last-session note points to the same billing and reconciliation targets that still matter in the current repo shape.",
+          "impact": "Short-term maintenance memory is aligning with actual structural needs.",
+          "weight": "medium"
+        }
+      ],
+      "risks": [
+        {
+          "severity": "low",
+          "statement": "Maintenance discipline is better than the repo condition it is trying to improve.",
+          "business_impact": "Momentum can be lost if structural wins are not turned into visible score gains over the next review cycle."
+        }
+      ],
+      "recommended_next_action": {
+        "summary": "Keep the next maintenance cycle focused on one measurable billing boundary improvement.",
+        "owner_suggestion": "AI maintenance owner",
+        "target_horizon": "this_iteration",
+        "expected_effect": "Preserve cadence while converting momentum into stronger structural scores."
+      }
+    }
+  }
+}

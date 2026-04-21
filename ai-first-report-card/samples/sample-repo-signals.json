@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-04-21T08:02:03Z",
+  "repo_root": "E:\\skill system report\\ai-first-report-card",
+  "branch": null,
+  "commit": null,
+  "agents_files": [
+    {
+      "path": ".agents/ai-first-maintenance-log.md",
+      "present": false,
+      "lines": 0,
+      "last_modified": null
+    },
+    {
+      "path": ".agents/last-session.md",
+      "present": false,
+      "lines": 0,
+      "last_modified": null
+    },
+    {
+      "path": ".agents/decisions.md",
+      "present": false,
+      "lines": 0,
+      "last_modified": null
+    },
+    {
+      "path": ".agents/nav.md",
+      "present": false,
+      "lines": 0,
+      "last_modified": null
+    },
+    {
+      "path": ".agents/ambiguities.md",
+      "present": false,
+      "lines": 0,
+      "last_modified": null
+    }
+  ],
+  "inventory": {
+    "file_count": 18,
+    "directory_count": 6,
+    "language_counts": [
+      {
+        "extension": ".md",
+        "files": 5
+      },
+      {
+        "extension": ".py",
+        "files": 5
+      },
+      {
+        "extension": ".pyc",
+        "files": 5
+      },
+      {
+        "extension": ".json",
+        "files": 2
+      },
+      {
+        "extension": ".yaml",
+        "files": 1
+      }
+    ],
+    "top_level_entries": [
+      "README.md",
+      "SKILL.md",
+      "agents",
+      "references",
+      "samples",
+      "scripts",
+      "templates"
+    ]
+  },
+  "large_files": [
+    {
+      "path": "templates\\report-card.schema.json",
+      "lines": 673,
+      "size_bytes": 15620
+    },
+    {
+      "path": "samples\\sample-report-card.json",
+      "lines": 553,
+      "size_bytes": 24315
+    },
+    {
+      "path": "references\\scoring-rubric.md",
+      "lines": 367,
+      "size_bytes": 10027
+    }
+  ],
+  "context_noise": [
+    {
+      "path": "templates\\report-card.md",
+      "signal": "temp",
+      "reason": "Filename suggests stale, temporary, or confusing context."
+    },
+    {
+      "path": "templates\\report-card.schema.json",
+      "signal": "temp",
+      "reason": "Filename suggests stale, temporary, or confusing context."
+    }
+  ],
+  "verification": {
+    "discovered_files": [],
+    "suggested_commands": []
+  }
+}

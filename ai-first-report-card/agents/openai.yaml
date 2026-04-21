@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI-First Report Card"
+  short_description: "Management-grade AI-first repo scoring"
+  default_prompt: "Use $ai-first-report-card to assess this repository and produce a management-ready Markdown and JSON report card."
